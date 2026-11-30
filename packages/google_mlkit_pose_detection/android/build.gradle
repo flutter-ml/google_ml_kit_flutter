@@ -43,10 +43,14 @@ android {
 
     defaultConfig {
         minSdk = 21
+        consumerProguardFiles("consumer-rules.pro")
     }
 
     dependencies {
         implementation("com.google.mlkit:pose-detection:18.0.0-beta5")
         implementation("com.google.mlkit:pose-detection-accurate:18.0.0-beta5")
+        // pose-detection brings work-runtime 2.7.0 (via acceleration), which
+        // crashes on launch under R8 full mode (default since AGP 9).
+        implementation("androidx.work:work-runtime:2.10.5")
     }
 }
